@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/load-company-context.sh",
+            "statusMessage": "Загрузка контекста OsonPay...",
+            "showOutput": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/validate-prd.sh",
+            "statusMessage": "Проверка PRD-документа..."
+          }
+        ]
+      }
+    ]
+  }
+}
